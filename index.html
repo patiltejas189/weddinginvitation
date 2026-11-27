@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#25060e" />
+  <meta name="description" content="The wedding invitation of Pravin & Pooja — 5 December 2026." />
+  <title>Pravin & Pooja — A Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/poooja.jpeg">
+  <link rel="preload" as="image" href="assets/Pravinda.jpeg">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-locked">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <div class="curtain-cover" id="curtainCover" aria-label="Wedding invitation opening screen">
+    <div class="curtain curtain-left"><span class="curtain-folds"></span><span class="curtain-border"></span></div>
+    <div class="curtain curtain-right"><span class="curtain-folds"></span><span class="curtain-border"></span></div>
+    <div class="cover-center">
+      <div class="ganesha-mark" aria-hidden="true">ॐ</div>
+      <p class="eyebrow">An invitation from two families</p>
+      <h1><span class="cover-name">Pravin</span> <span class="cover-amp">&amp;</span> <span class="cover-name">Pooja</span></h1>
+      <div class="cover-rule"><i></i><b>✦</b><i></i></div>
+      <p class="cover-date">05 · 12 · 2026</p>
+      <button class="open-button" id="openInvitation" type="button"><span>OPEN INVITATION</span><b>↗</b></button>
+      <p class="cover-hint">Tap to enter the celebration</p>
+    </div>
+    <div class="cover-corner corner-tl">✦</div><div class="cover-corner corner-tr">✦</div><div class="cover-corner corner-bl">✦</div><div class="cover-corner corner-br">✦</div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteMenu" aria-label="Open invitation menu"><i></i><i></i><i></i></button>
+    <nav class="site-menu" id="siteMenu" aria-label="Main navigation">
+      <a href="#story"><span>01</span>Our story</a><a href="#celebrate"><span>02</span>Celebration</a><a href="#details"><span>03</span>Details</a>
+    </nav>
+    <button class="music-control" id="musicControl" type="button" aria-label="Choose optional background music"><span class="music-icon" aria-hidden="true">♪</span><span class="music-label">Music</span></button><input id="musicPicker" type="file" accept="audio/*" hidden>
+  </header>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top"><span>↑</span><small>Top</small></button>
+
+  <main id="top">
+    <section class="hero section-dark" aria-labelledby="hero-title">
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      <div class="petal-field" aria-hidden="true"></div>
+      <div class="hero-copy reveal-up">
+        <p class="eyebrow gold">With the blessings of our families</p>
+        <h2 id="hero-title">Two hearts.<br><em>One beautiful</em><br>beginning.</h2>
+        <p class="hero-intro">Please join us as we gather our favourite people to celebrate the wedding of</p>
+        <p class="script-name">Pravin <small>&amp;</small> Pooja</p>
+        <a class="line-link" href="#story">Scroll to explore <span>↓</span></a>
+      </div>
+      <div class="hero-portraits">
+        <div class="portrait portrait-bride reveal-scale"><div class="portrait-frame"><img src="assets/poooja.jpeg" alt="Pooja in traditional wedding attire" /></div><span class="portrait-caption">The bride</span></div>
+        <div class="portrait portrait-groom reveal-scale"><div class="portrait-frame"><img src="assets/Pravinda.jpeg" alt="Pravin in a white sherwani" /></div><span class="portrait-caption">The groom</span></div>
+      </div>
+      <div class="hero-date-stamp"><span>05</span><i></i><span>12</span><small>2026</small></div>
+    </section>
+
+    <section class="story section-cream" id="story" aria-labelledby="story-title">
+      
+      <div class="story-grid">
+        <div class="story-copy reveal-up"><p class="eyebrow">The beginning of forever</p><h2 id="story-title">A little piece of<br><em>our forever.</em></h2><div class="gold-line"></div><p>With immense joy and the love of our families, we invite you to witness the beginning of a new chapter as we promise to walk through life together.</p><p class="marathi-note">आपुलकीच्या प्रेमाने — एका मनाची इच्छा, आपल्या आगमनाची प्रतीक्षा.</p></div>
+        <div class="story-seal reveal-scale"><div class="seal-inner"><span>ॐ</span><small>शुभ विवाह</small><b>Pravin<br><i>&amp;</i><br>Pooja</b><small>05 · 12 · 2026</small></div></div>
+      </div>
+    </section>
+
+    <section class="couple section-cream" aria-labelledby="couple-title">
+      <div class="mandala mandala-couple" aria-hidden="true"></div>
+      
+      <div class="couple-head"><p class="eyebrow">Meet us at the mandap</p><h2 id="couple-title">The ones who<br><em>found their way.</em></h2></div>
+      <div class="couple-gallery">
+        <article class="person-card reveal-left"><div class="person-image"><img src="assets/Pravinda.jpeg" alt="Portrait of Pravin" loading="lazy"><span class="image-note">Pravin</span></div><div class="person-meta"><h3>Pravin</h3><p>The groom</p></div></article>
+        <div class="ampersand reveal-scale">&amp;</div>
+        <article class="person-card person-card-right reveal-right"><div class="person-image"><img src="assets/poooja.jpeg" alt="Portrait of Pooja" loading="lazy"><span class="image-note">Pooja</span></div><div class="person-meta"><h3>Pooja</h3><p>The bride</p></div></article>
+      </div>
+    </section>
+
+    <section class="invite section-red" aria-labelledby="invite-title">
+      <div class="invite-motif motif-left">❋</div><div class="invite-motif motif-right">❋</div><div class="mandala mandala-invite" aria-hidden="true"></div>
+      
+      <div class="invitation-card reveal-scale"><div class="card-arch"></div><p class="sanskrit">॥ श्री गणेशाय नमः ॥</p><div class="card-flourish">✦</div><p class="eyebrow gold">Together with their families</p><h2 id="invite-title">Pravin <span>&amp;</span> Pooja</h2><p class="card-message">cordially invite you to grace the auspicious occasion of their<br><strong>Shubh Vivah</strong> and bless them as they begin their journey together.</p><div class="card-divider">❧ <i>❧</i> ❧</div><p class="card-quote">“इच्छा एकच मनाची — प्रतीक्षा आपल्या आगमनाची.”</p><p class="card-signoff">With love, the Bhoir &amp; Patil families</p></div>
+    </section>
+
+    <section class="events section-dark" id="celebrate" aria-labelledby="events-title">
+      
+      <div class="events-head"><div><p class="eyebrow gold">Save the dates</p><h2 id="events-title">Moments we’ll<br><em>remember forever.</em></h2></div><p class="events-aside">Come for the rituals,<br>stay for the dancing.</p></div>
+      <div class="event-list">
+        <article class="event-card reveal-up"><div class="event-icon">◒</div><div class="event-info"><p class="eyebrow gold">Welcome ceremony</p><h3>Haldi</h3><p class="event-date">Friday · 04 December 2026</p><p class="event-time">6:00 PM — 10:00 PM</p><p class="event-place">At the mandap · Waki Pada</p></div><span class="event-arrow">↗</span></article>
+        <article class="event-card event-card-featured reveal-up"><div class="event-icon">✦</div><div class="event-info"><p class="eyebrow gold">The auspicious hour</p><h3>Shubh Vivah</h3><p class="event-date">Saturday · 05 December 2026</p><p class="event-time">6:15 PM · Shubh Muhurat</p><p class="event-place">Wedding venue · Naigaon (East)</p></div><span class="event-arrow">↗</span></article>
+      </div>
+    </section>
+
+    <section class="film section-cream" aria-labelledby="film-title">
+      
+      <div class="film-layout"><div class="film-copy reveal-left"><p class="eyebrow">Press play</p><h2 id="film-title">A glimpse of<br><em>the magic ahead.</em></h2><p>A little moving postcard for the celebration we cannot wait to share with you.</p></div><div class="video-shell reveal-right"><div class="video-topline"><span>Pravin &amp; Pooja · 2026</span><span>46 sec</span></div><video id="weddingVideo" controls playsinline preload="metadata" poster="assets/poooja.jpeg"><source src="assets/wedding-video.mp4" type="video/mp4">Your browser does not support the video element.</video><div class="video-bottomline"><span>Our wedding story</span><button id="videoPlay" type="button">Play film <b>▶</b></button></div></div></div>
+    </section>
+
+    <section class="countdown section-dark" aria-labelledby="countdown-title"><div class="countdown-glow"></div><p class="eyebrow gold">Until we say “I do”</p><h2 id="countdown-title">The countdown<br><em>has begun.</em></h2><div class="timer" id="timer"><div><strong data-unit="days">—</strong><span>Days</span></div><i>:</i><div><strong data-unit="hours">—</strong><span>Hours</span></div><i>:</i><div><strong data-unit="minutes">—</strong><span>Minutes</span></div><i>:</i><div><strong data-unit="seconds">—</strong><span>Seconds</span></div></div><p class="timer-note" id="timerNote">Saturday, 05 December 2026 · 6:15 PM</p></section>
+
+    <section class="venue section-cream" id="details" aria-labelledby="venue-title"><div class="venue-layout"><div class="venue-copy reveal-left"><p class="eyebrow">Where we gather</p><h2 id="venue-title">Meet us<br><em>under the lights.</em></h2><div class="gold-line"></div><p class="venue-name">Wedding venue</p><address>Waki Pada, Pazar Talao Road,<br>Naigaon (East), Tal. Vasai,<br>Dist. Palghar — 401 208</address><a class="button-outline" href="https://www.google.com/maps/search/?api=1&query=Waki+Pada%2C+Naigaon+East%2C+Palghar+401208" target="_blank" rel="noreferrer">View location <span>↗</span></a></div><div class="venue-map reveal-scale" aria-hidden="true"><div class="map-grid"></div><div class="map-road road-one"></div><div class="map-road road-two"></div><div class="map-pin"><span>✦</span><b>Waki Pada</b><small>Naigaon (East)</small></div></div></div></section>
+
+    <section class="closing section-red" aria-labelledby="closing-title"><div class="closing-rays"></div><div class="mandala mandala-closing" aria-hidden="true"></div><div class="closing-content reveal-scale"><div class="ganesha-mark">ॐ</div><p class="eyebrow gold">We request the pleasure of your company</p><h2 id="closing-title">Pravin <em>&amp;</em> Pooja</h2><p class="closing-date">05 · 12 · 2026</p><div class="closing-rule">✦</div><p class="closing-thanks">Your presence, blessings and love<br>will make our day complete.</p><p class="closing-family">With love,<br><span>the Bhoir &amp; Patil families</span></p></div><div class="closing-flower flower-a">✽</div><div class="closing-flower flower-b">✿</div></section>
+  </main>
+  <audio id="weddingAudio" loop preload="none"></audio><footer class="footer"><span>Pravin &amp; Pooja</span><span>Made with love · 2026</span></footer>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
