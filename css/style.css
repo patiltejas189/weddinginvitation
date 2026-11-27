@@ -342,11 +342,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold-bright); o
 .film { padding-bottom: 7rem; }
 .film-layout { display: grid; min-width: 0; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: 8vw; padding: 5rem 12vw 0; }
 .film-copy > p:not(.eyebrow) { max-width: 330px; margin-top: 2rem; color: var(--ink-soft); font: 1.2rem/1.45 var(--serif); }
-.video-shell { position: relative; overflow: hidden; padding: 1rem; border: 1px solid var(--gold); background: #231013; box-shadow: 0 24px 60px rgba(63, 31, 21, .22); }
+.video-shell { position: relative; justify-self: center; width: min(100%, 23rem); overflow: hidden; padding: 1rem; border: 1px solid var(--gold); background: #231013; box-shadow: 0 24px 60px rgba(63, 31, 21, .22); }
 .video-shell::before { content: ''; position: absolute; z-index: 1; inset: 2.8rem .95rem 2.75rem; border: 1px solid rgba(241, 206, 134, .18); pointer-events: none; }
 .video-topline, .video-bottomline { display: flex; justify-content: space-between; padding: .2rem .3rem .8rem; color: #d6b681; font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; }
 .video-bottomline { padding: .8rem .3rem .2rem; }
-.video-shell video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #080508; }
+.video-shell video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: contain; background: #080508; }
 .video-bottomline button { padding: 0 0 .25rem; border: 0; border-bottom: 1px solid var(--gold); background: transparent; color: #f4ddaf; cursor: pointer; font: 700 .58rem var(--sans); letter-spacing: .12em; text-transform: uppercase; transition: color .25s, border-color .25s; }
 .video-bottomline button:hover { color: #fff4da; border-color: var(--gold-bright); }
 .video-bottomline button b { margin-left: .4rem; font-size: .8rem; }
