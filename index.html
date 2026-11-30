@@ -1,111 +1,238 @@
 <!doctype html>
-<html lang="en">
+<html lang="mr">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#25060e" />
-  <meta name="description" content="The wedding invitation of Pravin & Pooja — 5 December 2026." />
-  <title>Pravin & Pooja — A Wedding Invitation</title>
+  <meta name="description" content="प्रविण आणि पूजा यांच्या विवाहसोहळ्याचे आमंत्रण — ५ डिसेंबर २०२६." />
+  <title>प्रविण आणि पूजा — विवाह आमंत्रण</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/poooja.jpeg">
   <link rel="preload" as="image" href="assets/Pravinda.jpeg">
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body class="is-locked">
+
+<body class="is-locked" data-language="mr">
   <div class="grain" aria-hidden="true"></div>
   <div class="cursor-glow" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
 
-  <div class="curtain-cover" id="curtainCover" aria-label="Wedding invitation opening screen">
+  <div class="curtain-cover" id="curtainCover" aria-label="विवाह आमंत्रणाची सुरुवात">
     <div class="curtain curtain-left"><span class="curtain-folds"></span><span class="curtain-border"></span></div>
     <div class="curtain curtain-right"><span class="curtain-folds"></span><span class="curtain-border"></span></div>
     <div class="cover-center">
       <div class="ganesha-mark" aria-hidden="true">ॐ</div>
-      <p class="eyebrow">An invitation from two families</p>
+      <p class="eyebrow" data-i18n="coverEyebrow">दोन कुटुंबांकडून सप्रेम आमंत्रण</p>
       <h1><span class="cover-name">Pravin</span> <span class="cover-amp">&amp;</span> <span class="cover-name">Pooja</span></h1>
       <div class="cover-rule"><i></i><b>✦</b><i></i></div>
-      <p class="cover-date">05 · 12 · 2026</p>
-      <button class="open-button" id="openInvitation" type="button"><span>OPEN INVITATION</span><b>↗</b></button>
-      <p class="cover-hint">Tap to enter the celebration</p>
+      <p class="cover-date">०५ · १२ · २०२६</p>
+      <button class="open-button" id="openInvitation" type="button"><span data-i18n="openInvitation">आमंत्रण उघडा</span><b>↗</b></button>
+      <p class="cover-hint" data-i18n="coverHint">सोहळ्यात सहभागी होण्यासाठी स्पर्श करा</p>
     </div>
-    <div class="cover-corner corner-tl">✦</div><div class="cover-corner corner-tr">✦</div><div class="cover-corner corner-bl">✦</div><div class="cover-corner corner-br">✦</div>
+    <div class="cover-corner corner-tl">✦</div>
+    <div class="cover-corner corner-tr">✦</div>
+    <div class="cover-corner corner-bl">✦</div>
+    <div class="cover-corner corner-br">✦</div>
   </div>
 
   <header class="site-header" id="siteHeader">
-    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteMenu" aria-label="Open invitation menu"><i></i><i></i><i></i></button>
-    <nav class="site-menu" id="siteMenu" aria-label="Main navigation">
-      <a href="#story"><span>01</span>Our story</a><a href="#celebrate"><span>02</span>Celebration</a><a href="#details"><span>03</span>Details</a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteMenu" aria-label="आमंत्रणाचे मेनू उघडा" data-i18n-aria-label="menuOpen"><i></i><i></i><i></i></button>
+    <nav class="site-menu" id="siteMenu" aria-label="मुख्य नेव्हिगेशन">
+      <a href="#story"><span>०१</span><b data-i18n="navStory">आमची कहाणी</b></a>
+      <a href="#celebrate"><span>०२</span><b data-i18n="navCelebrate">सोहळा</b></a>
+      <a href="#details"><span>०३</span><b data-i18n="navDetails">माहिती</b></a>
     </nav>
-    <button class="music-control" id="musicControl" type="button" aria-label="Mute wedding music" aria-pressed="false" title="Mute wedding music"><span class="music-icon" aria-hidden="true">♪</span><span class="music-label">Mute</span></button>
+    <div class="language-switch" role="group" aria-label="भाषा निवडा">
+      <button type="button" class="language-button is-active" data-language="mr" aria-pressed="true">मराठी</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" class="language-button" data-language="en" aria-pressed="false">English</button>
+    </div>
+    <button class="music-control" id="musicControl" type="button" aria-label="विवाहाचे संगीत बंद करा" aria-pressed="false" title="विवाहाचे संगीत बंद करा"><span class="music-icon" aria-hidden="true">♪</span><span class="music-label" data-i18n="mute">बंद करा</span></button>
   </header>
-  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top"><span>↑</span><small>Top</small></button>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="वर जा" data-i18n-aria-label="backToTop"><span>↑</span><small data-i18n="top">वर</small></button>
 
   <main id="top">
     <section class="hero section-dark" aria-labelledby="hero-title">
-      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      <div class="hero-orbit orbit-one"></div>
+      <div class="hero-orbit orbit-two"></div>
       <div class="petal-field" aria-hidden="true"></div>
       <div class="hero-copy reveal-up">
-        <p class="eyebrow gold">With the blessings of our families</p>
-        <h2 id="hero-title">Two hearts.<br><em>One beautiful</em><br>beginning.</h2>
-        <p class="hero-intro">Please join us as we gather our favourite people to celebrate the wedding of</p>
+        <p class="eyebrow gold" data-i18n="heroEyebrow">आपल्या कुटुंबीयांच्या आशीर्वादाने</p>
+        <h2 id="hero-title" data-i18n="heroTitle">दोन हृदये.<br><em>एका सुंदर</em><br>नव्या सुरुवातीची.</h2>
+        <p class="hero-intro" data-i18n="heroIntro">आमच्या विवाहसोहळ्याचा आनंद साजरा करण्यासाठी आपल्या आवडत्या माणसांसह आपणही यावे, ही मनापासून विनंती.</p>
         <p class="script-name">Pravin <small>&amp;</small> Pooja</p>
-        <a class="line-link" href="#story">Scroll to explore <span>↓</span></a>
+        <a class="line-link" href="#story"><span data-i18n="scrollExplore">पुढे पाहा</span> <span>↓</span></a>
       </div>
       <div class="hero-portraits">
-        <div class="portrait portrait-bride reveal-scale"><div class="portrait-frame"><img src="assets/poooja.jpeg" alt="Pooja in traditional wedding attire" /></div><span class="portrait-caption">The bride</span></div>
-        <div class="portrait portrait-groom reveal-scale"><div class="portrait-frame"><img src="assets/Pravinda.jpeg" alt="Pravin in a white sherwani" /></div><span class="portrait-caption">The groom</span></div>
+        <div class="portrait portrait-bride reveal-scale">
+          <div class="portrait-frame"><img src="assets/poooja.jpeg" alt="पारंपरिक वेशातील पूजा" data-i18n-alt="brideAlt" /></div>
+          <span class="portrait-caption" data-i18n="bride">वधू</span>
+        </div>
+        <div class="portrait portrait-groom reveal-scale">
+          <div class="portrait-frame"><img src="assets/Pravinda.jpeg" alt="पांढऱ्या शेरवानीतील प्रविण" data-i18n-alt="groomAlt" /></div>
+          <span class="portrait-caption" data-i18n="groom">वर</span>
+        </div>
       </div>
-      <div class="hero-date-stamp"><span>05</span><i></i><span>12</span><small>2026</small></div>
+      <div class="hero-date-stamp"><span>०५</span><i></i><span>१२</span><small>२०२६</small></div>
     </section>
 
     <section class="story section-cream" id="story" aria-labelledby="story-title">
-      
       <div class="story-grid">
-        <div class="story-copy reveal-up"><p class="eyebrow">The beginning of forever</p><h2 id="story-title">A little piece of<br><em>our forever.</em></h2><div class="gold-line"></div><p>With immense joy and the love of our families, we invite you to witness the beginning of a new chapter as we promise to walk through life together.</p><p class="marathi-note">आपुलकीच्या प्रेमाने — एका मनाची इच्छा, आपल्या आगमनाची प्रतीक्षा.</p></div>
-        <div class="story-seal reveal-scale"><div class="seal-inner"><span>ॐ</span><small>शुभ विवाह</small><b>Pravin<br><i>&amp;</i><br>Pooja</b><small>05 · 12 · 2026</small></div></div>
+        <div class="story-copy reveal-up">
+          <p class="eyebrow" data-i18n="storyEyebrow">आयुष्यभराची सुरुवात</p>
+          <h2 id="story-title" data-i18n="storyTitle">आमच्या कायमच्या<br><em>सोबतीचा एक सुंदर क्षण.</em></h2>
+          <div class="gold-line"></div>
+          <p data-i18n="storyBody">आमच्या कुटुंबीयांच्या प्रेमाने आणि आशीर्वादाने, आयुष्याचा नवा अध्याय एकत्र सुरू करताना आपण साक्षीदार व्हावे, ही मनःपूर्वक विनंती.</p>
+          <p class="marathi-note" data-i18n="storyNote">आपुलकीच्या प्रेमाने — आपल्या आगमनाची मनापासून प्रतीक्षा.</p>
+        </div>
+        <div class="story-seal reveal-scale">
+          <div class="seal-inner"><span>ॐ</span><small data-i18n="auspiciousWedding">शुभ विवाह</small><b>Pravin<br><i>&amp;</i><br>Pooja</b><small>०५ · १२ · २०२६</small></div>
+        </div>
       </div>
     </section>
 
     <section class="couple section-cream" aria-labelledby="couple-title">
       <div class="mandala mandala-couple" aria-hidden="true"></div>
-      
-      <div class="couple-head"><p class="eyebrow">Meet us at the mandap</p><h2 id="couple-title">The ones who<br><em>found their way.</em></h2></div>
+      <div class="couple-head">
+        <p class="eyebrow" data-i18n="coupleEyebrow">मंडपात आमची भेट घ्या</p>
+        <h2 id="couple-title" data-i18n="coupleTitle">ज्यांनी एकमेकांपर्यंत<br><em>आपला मार्ग शोधला.</em></h2>
+      </div>
       <div class="couple-gallery">
-        <article class="person-card reveal-left"><div class="person-image"><img src="assets/Pravinda.jpeg" alt="Portrait of Pravin" loading="lazy"><span class="image-note">Pravin</span></div><div class="person-meta"><h3>Pravin</h3><p>The groom</p></div></article>
+        <article class="person-card reveal-left">
+          <div class="person-image"><img src="assets/Pravinda.jpeg" alt="प्रविण यांचे छायाचित्र" data-i18n-alt="pravinAlt" loading="lazy"><span class="image-note">Pravin</span></div>
+          <div class="person-meta"><h3>Pravin</h3><p data-i18n="groom">वर</p></div>
+        </article>
         <div class="ampersand reveal-scale">&amp;</div>
-        <article class="person-card person-card-right reveal-right"><div class="person-image"><img src="assets/poooja.jpeg" alt="Portrait of Pooja" loading="lazy"><span class="image-note">Pooja</span></div><div class="person-meta"><h3>Pooja</h3><p>The bride</p></div></article>
+        <article class="person-card person-card-right reveal-right">
+          <div class="person-image"><img src="assets/poooja.jpeg" alt="पूजा यांचे छायाचित्र" data-i18n-alt="poojaAlt" loading="lazy"><span class="image-note">Pooja</span></div>
+          <div class="person-meta"><h3>Pooja</h3><p data-i18n="bride">वधू</p></div>
+        </article>
       </div>
     </section>
 
     <section class="invite section-red" aria-labelledby="invite-title">
-      <div class="invite-motif motif-left">❋</div><div class="invite-motif motif-right">❋</div><div class="mandala mandala-invite" aria-hidden="true"></div>
-      
-      <div class="invitation-card reveal-scale"><div class="card-arch"></div><p class="sanskrit">॥ श्री गणेशाय नमः ॥</p><div class="card-flourish">✦</div><p class="eyebrow gold">Together with their families</p><h2 id="invite-title">Pravin <span>&amp;</span> Pooja</h2><p class="card-message">cordially invite you to grace the auspicious occasion of their<br><strong>Shubh Vivah</strong> and bless them as they begin their journey together.</p><div class="card-divider">❧ <i>❧</i> ❧</div><p class="card-quote">“इच्छा एकच मनाची — प्रतीक्षा आपल्या आगमनाची.”</p><p class="card-signoff">With love, the Bhoir &amp; Patil families</p></div>
+      <div class="invite-motif motif-left">❋</div>
+      <div class="invite-motif motif-right">❋</div>
+      <div class="mandala mandala-invite" aria-hidden="true"></div>
+      <div class="invitation-card reveal-scale">
+        <div class="card-arch"></div>
+        <div class="card-crest" aria-hidden="true"><span>ॐ</span><i></i><b>✦</b><i></i></div>
+        <p class="sanskrit">॥ श्री गणेशाय नमः ॥</p>
+        <div class="card-badge" data-i18n="auspiciousWedding">शुभ विवाह</div>
+        <p class="eyebrow gold" data-i18n="inviteEyebrow">कुटुंबीयांसह</p>
+        <h2 id="invite-title">Pravin <span>&amp;</span> Pooja</h2>
+        <p class="card-message" data-i18n="inviteMessage">आपणांस त्यांच्या<br><strong>शुभ विवाह</strong> सोहळ्यास उपस्थित राहून नवदांपत्यास आशीर्वाद द्यावेत, ही विनम्र विनंती.</p>
+        <div class="card-divider">❧ <i>❧</i> ❧</div>
+        <p class="card-quote">“इच्छा एकच मनाची — प्रतीक्षा आपल्या आगमनाची.”</p>
+        <p class="card-signoff" data-i18n="inviteSignoff">आपले, भोईर आणि पाटील कुटुंबीय</p>
+        <div class="invitation-portrait">
+          <div class="portrait-halo"></div>
+          <div class="portrait-scallop"></div>
+          <img src="assets/couple-invitation.png" alt="विवाहाच्या पोशाखातील प्रविण आणि पूजा" data-i18n-alt="coupleCardAlt" />
+          <p data-i18n="cardPortraitCaption">आपल्या साक्षीने हा सोहळा अधिक सुंदर होईल</p>
+        </div>
+      </div>
     </section>
 
     <section class="events section-dark" id="celebrate" aria-labelledby="events-title">
-      
-      <div class="events-head"><div><p class="eyebrow gold">Save the dates</p><h2 id="events-title">Moments we’ll<br><em>remember forever.</em></h2></div><p class="events-aside">Come for the rituals,<br>stay for the dancing.</p></div>
+      <div class="events-head">
+        <div>
+          <p class="eyebrow gold" data-i18n="eventsEyebrow">तारखा लक्षात ठेवा</p>
+          <h2 id="events-title" data-i18n="eventsTitle">आयुष्यभर<br><em>लक्षात राहणारे क्षण.</em></h2>
+        </div>
+        <p class="events-aside" data-i18n="eventsAside">विधींसाठी या,<br>नृत्यासाठी थांबा.</p>
+      </div>
       <div class="event-list">
-        <article class="event-card reveal-up"><div class="event-icon">◒</div><div class="event-info"><p class="eyebrow gold">Welcome ceremony</p><h3>Haldi</h3><p class="event-date">Friday · 04 December 2026</p><p class="event-time">6:00 PM — 10:00 PM</p><p class="event-place">At the mandap · Waki Pada</p></div><span class="event-arrow">↗</span></article>
-        <article class="event-card event-card-featured reveal-up"><div class="event-icon">✦</div><div class="event-info"><p class="eyebrow gold">The auspicious hour</p><h3>Shubh Vivah</h3><p class="event-date">Saturday · 05 December 2026</p><p class="event-time">6:15 PM · Shubh Muhurat</p><p class="event-place">Wedding venue · Hanuman Mandir</p></div><span class="event-arrow">↗</span></article>
+        <article class="event-card reveal-up">
+          <div class="event-icon">◒</div>
+          <div class="event-info">
+            <p class="eyebrow gold" data-i18n="haldiEyebrow">स्वागत समारंभ</p>
+            <h3 data-i18n="haldi">हळद</h3>
+            <p class="event-date" data-i18n="haldiDate">शुक्रवार · ०४ डिसेंबर २०२६</p>
+            <p class="event-time" data-i18n="haldiTime">सायं. ६:०० — रात्री १०:००</p>
+            <p class="event-place" data-i18n="haldiPlace">मंडपात · वाकी पाडा</p>
+          </div><span class="event-arrow">↗</span>
+        </article>
+        <article class="event-card event-card-featured reveal-up">
+          <div class="event-icon">✦</div>
+          <div class="event-info">
+            <p class="eyebrow gold" data-i18n="vivahEyebrow">शुभ मुहूर्त</p>
+            <h3 data-i18n="shubhVivah">शुभ विवाह</h3>
+            <p class="event-date" data-i18n="vivahDate">शनिवार · ०५ डिसेंबर २०२६</p>
+            <p class="event-time" data-i18n="vivahTime">सायं. ६:१५ · शुभ मुहूर्त</p>
+            <p class="event-place" data-i18n="vivahPlace">विवाहस्थळ · हनुमान मंदिर</p>
+          </div><span class="event-arrow">↗</span>
+        </article>
       </div>
     </section>
 
     <section class="film section-cream" aria-labelledby="film-title">
-      
-      <div class="film-layout"><div class="film-copy reveal-left"><p class="eyebrow">Press play</p><h2 id="film-title">A glimpse of<br><em>the magic ahead.</em></h2><p>A little moving postcard for the celebration we cannot wait to share with you.</p></div><div class="video-shell reveal-right"><div class="video-topline"><span>Pravin &amp; Pooja · 2026</span><span>46 sec</span></div><video id="weddingVideo" controls playsinline preload="metadata" poster="assets/poooja.jpeg"><source src="assets/wedding_video.mp4" type="video/mp4">Your browser does not support the video element.</video><div class="video-bottomline"><span>Our wedding story</span><button id="videoPlay" type="button">Play film <b>▶</b></button></div></div></div>
+      <div class="film-layout">
+        <div class="film-copy reveal-left">
+          <p class="eyebrow" data-i18n="filmEyebrow">प्ले करा</p>
+          <h2 id="film-title" data-i18n="filmTitle">समोरच्या<br><em>आनंदाची एक झलक.</em></h2>
+          <p data-i18n="filmBody">आपल्यासोबत शेअर करण्यासाठी आम्ही आतुर असलेल्या सोहळ्याची ही छोटीशी चलतचित्र-आठवण.</p>
+        </div>
+        <div class="video-shell reveal-right">
+          <div class="video-topline"><span>Pravin &amp; Pooja · २०२६</span><span data-i18n="videoLength">४६ सेकंद</span></div>
+          <video id="weddingVideo" controls playsinline preload="metadata" poster="assets/poooja.jpeg">
+            <source src="assets/wedding_video.mp4" type="video/mp4">आपला ब्राउझर व्हिडिओला समर्थन देत नाही.
+          </video>
+          <div class="video-bottomline"><span data-i18n="weddingStory">आपली विवाहकहाणी</span><button id="videoPlay" type="button"><span data-i18n="playFilm">चित्रफीत चालवा</span> <b>▶</b></button></div>
+        </div>
+      </div>
     </section>
 
-    <section class="countdown section-dark" aria-labelledby="countdown-title"><div class="countdown-glow"></div><p class="eyebrow gold">Until we say “I do”</p><h2 id="countdown-title">The countdown<br><em>has begun.</em></h2><div class="timer" id="timer"><div><strong data-unit="days">—</strong><span>Days</span></div><i>:</i><div><strong data-unit="hours">—</strong><span>Hours</span></div><i>:</i><div><strong data-unit="minutes">—</strong><span>Minutes</span></div><i>:</i><div><strong data-unit="seconds">—</strong><span>Seconds</span></div></div><p class="timer-note" id="timerNote">Saturday, 05 December 2026 · 6:15 PM</p></section>
+    <section class="countdown section-dark" aria-labelledby="countdown-title">
+      <div class="countdown-glow"></div>
+      <p class="eyebrow gold" data-i18n="countdownEyebrow">‘हो’ म्हणेपर्यंत</p>
+      <h2 id="countdown-title" data-i18n="countdownTitle">उलटगणती<br><em>सुरू झाली आहे.</em></h2>
+      <div class="timer" id="timer">
+        <div><strong data-unit="days">—</strong><span data-i18n="days">दिवस</span></div><i>:</i>
+        <div><strong data-unit="hours">—</strong><span data-i18n="hours">तास</span></div><i>:</i>
+        <div><strong data-unit="minutes">—</strong><span data-i18n="minutes">मिनिटे</span></div><i>:</i>
+        <div><strong data-unit="seconds">—</strong><span data-i18n="seconds">सेकंद</span></div>
+      </div>
+      <p class="timer-note" id="timerNote" data-i18n="timerNote">शनिवार, ०५ डिसेंबर २०२६ · सायं. ६:१५</p>
+    </section>
 
-    <section class="venue section-cream" id="details" aria-labelledby="venue-title"><div class="venue-layout"><div class="venue-copy reveal-left"><p class="eyebrow">Where we gather</p><h2 id="venue-title">Meet us<br><em>under the lights.</em></h2><div class="gold-line"></div><p class="venue-name">Wedding venue</p><address>Hanuman Mandir<br>Naigaon (East), Maharashtra</address><a class="button-outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=19.354809981907884%2C72.8712006745695" target="_blank" rel="noreferrer">View location <span>↗</span></a></div><div class="venue-map reveal-scale"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3283.986788005874!2d72.8712006745695!3d19.354809981907884!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7afa21f9996c1%3A0x720f74e4f50e3503!2sHanuman%20mandir!5e1!3m2!1sen!2sin!4v1796060459258!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Map to Hanuman Mandir"></iframe></div></div></section>
+    <section class="venue section-cream" id="details" aria-labelledby="venue-title">
+      <div class="venue-layout">
+        <div class="venue-copy reveal-left">
+          <p class="eyebrow" data-i18n="venueEyebrow">आपण जिथे भेटू</p>
+          <h2 id="venue-title" data-i18n="venueTitle">दिव्यांच्या<br><em>लखलखाटात भेटूया.</em></h2>
+          <div class="gold-line"></div>
+          <p class="venue-name" data-i18n="venueName">विवाहस्थळ</p>
+          <address data-i18n="venueAddress">हनुमान मंदिर<br>नायगाव (पूर्व), महाराष्ट्र</address>
+          <a class="button-outline" href="https://maps.app.goo.gl/gF7SVcmFc3Crator6" target="_blank" rel="noreferrer"><span data-i18n="viewLocation">स्थळ पहा</span> <span>↗</span></a>
+        </div>
+        <div class="venue-map reveal-scale">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3283.986788005874!2d72.8712006745695!3d19.354809981907884!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7afa21f9996c1%3A0x720f74e4f50e3503!2sHanuman%20mandir!5e1!3m2!1sen!2sin!4v1796065382976!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="हनुमान मंदिराचा नकाशा" data-i18n-title="mapTitle"></iframe>
+        </div>
+      </div>
+    </section>
 
-    <section class="closing section-red" aria-labelledby="closing-title"><div class="closing-rays"></div><div class="mandala mandala-closing" aria-hidden="true"></div><div class="closing-content reveal-scale"><div class="ganesha-mark">ॐ</div><p class="eyebrow gold">We request the pleasure of your company</p><h2 id="closing-title">Pravin <em>&amp;</em> Pooja</h2><p class="closing-date">05 · 12 · 2026</p><div class="closing-rule">✦</div><p class="closing-thanks">Your presence, blessings and love<br>will make our day complete.</p><p class="closing-family">With love,<br><span>the Bhoir &amp; Patil families</span></p></div><div class="closing-flower flower-a">✽</div><div class="closing-flower flower-b">✿</div></section>
+    <section class="closing section-red" aria-labelledby="closing-title">
+      <div class="closing-rays"></div>
+      <div class="mandala mandala-closing" aria-hidden="true"></div>
+      <div class="closing-content reveal-scale">
+        <div class="ganesha-mark">ॐ</div>
+        <p class="eyebrow gold" data-i18n="closingEyebrow">आपली उपस्थिती लाभावी, ही विनंती</p>
+        <h2 id="closing-title">Pravin <em>&amp;</em> Pooja</h2>
+        <p class="closing-date">०५ · १२ · २०२६</p>
+        <div class="closing-rule">✦</div>
+        <p class="closing-thanks" data-i18n="closingThanks">आपली उपस्थिती, आशीर्वाद आणि प्रेम<br>आमचा दिवस पूर्ण करतील.</p>
+        <p class="closing-family" data-i18n="closingFamily">आपले,<br><span>भोईर आणि पाटील कुटुंबीय</span></p>
+      </div>
+      <div class="closing-flower flower-a">✽</div>
+      <div class="closing-flower flower-b">✿</div>
+    </section>
   </main>
-  <audio id="weddingAudio" src="assets/Aagri%20Koli%20-%20NATIVE%20MASHUP%20_%20Arpan%20Kuthe%20_%20Instrumental%20%5BT7DLU2NSRGM%5D.mp3" loop preload="none"></audio><footer class="footer"><span>Pravin &amp; Pooja</span><span>Made with love · 2026</span></footer>
+  <audio id="weddingAudio" src="assets/Aagri%20Koli%20-%20NATIVE%20MASHUP%20_%20Arpan%20Kuthe%20_%20Instrumental%20%5BT7DLU2NSRGM%5D.mp3" loop preload="none"></audio>
+  <footer class="footer"><span data-i18n="footerNames">Pravin आणि Pooja</span><span data-i18n="footerMade">प्रेमाने सजविले · २०२६</span></footer>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="js/main.js"></script>

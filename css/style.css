@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap');
 
 :root {
   --wine: #21060f;
@@ -16,8 +16,8 @@
   --muted: #9d8374;
   --line-dark: rgba(241, 206, 134, .26);
   --line-light: rgba(93, 15, 32, .16);
-  --serif: 'Cormorant Garamond', Georgia, serif;
-  --sans: 'DM Sans', Arial, sans-serif;
+  --serif: 'Noto Serif Devanagari', 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Noto Sans Devanagari', 'DM Sans', Arial, sans-serif;
   --script: 'Great Vibes', cursive;
   --ease-cinematic: cubic-bezier(.22, .72, .18, 1);
 }
@@ -193,7 +193,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold-bright); o
   left: 0;
   right: 0;
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto 1fr auto auto;
   align-items: center;
   gap: 1.5rem;
   padding: 1.25rem 4vw;
@@ -213,7 +213,13 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold-bright); o
 .site-menu.is-open { opacity: 1; visibility: visible; transform: translateY(0); }
 .site-menu a { display: flex; align-items: baseline; gap: .8rem; padding: .7rem .75rem; color: #f6e6c5; text-decoration: none; font: 600 .66rem var(--sans); letter-spacing: .14em; text-transform: uppercase; transition: color .25s, background .25s; }
 .site-menu a span { color: var(--gold); font: .58rem var(--serif); letter-spacing: .06em; }
+.site-menu a b { font: inherit; font-weight: inherit; }
 .site-menu a:hover { background: rgba(241, 206, 134, .1); color: var(--gold-bright); }
+.language-switch { display: flex; align-items: center; gap: .38rem; color: rgba(246, 230, 197, .55); font: 600 .58rem var(--sans); letter-spacing: .08em; }
+.language-switch > span { color: rgba(241, 206, 134, .45); }
+.language-button { padding: .25rem .05rem; border: 0; background: transparent; color: inherit; cursor: pointer; font: inherit; letter-spacing: inherit; transition: color .25s, opacity .25s; }
+.language-button:hover, .language-button.is-active { color: var(--gold-bright); }
+.language-button:not(.is-active) { opacity: .72; }
 .music-control { display: grid; width: 34px; height: 34px; place-items: center; padding: 0; border: 1px solid rgba(241, 206, 134, .48); border-radius: 50%; background: rgba(33, 6, 15, .28); color: #f6e6c5; cursor: pointer; opacity: .86; transition: border-color .3s, background .3s, color .3s; }
 .music-control:hover { color: var(--gold-bright); opacity: 1; }
 .music-control[aria-pressed="true"] { border-color: var(--gold-bright); background: rgba(126, 29, 46, .72); color: var(--gold-bright); }
@@ -302,21 +308,32 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold-bright); o
 
 /* Invitation card and events */
 .invite { position: relative; overflow: hidden; padding-bottom: 7rem; }
-.invitation-card { position: relative; width: min(740px, 82vw); margin: 4rem auto 0; padding: 5.5rem 5vw 4.5rem; border: 1px solid var(--gold); background: var(--paper); box-shadow: 0 30px 80px rgba(23, 2, 6, .35); color: var(--red); text-align: center; }
+.invitation-card { position: relative; width: min(760px, 84vw); margin: 5.5rem auto 0; padding: 5.8rem 5vw 15rem; border: 1px solid var(--gold); background: radial-gradient(circle at 50% 8%, rgba(255, 250, 229, .96), transparent 25%), linear-gradient(145deg, #fff9ed 0%, #f1dfc5 52%, #f8edda 100%); box-shadow: 0 30px 80px rgba(23, 2, 6, .35), 0 0 0 9px rgba(241, 206, 134, .08), inset 0 0 0 1px rgba(255, 255, 255, .72); color: var(--red); text-align: center; }
 .invitation-card::after { content: ''; position: absolute; inset: 14px; border: 1px solid rgba(198, 154, 85, .65); animation: border-breathe 5s ease-in-out infinite; pointer-events: none; }
 .invitation-card::before { content: ''; position: absolute; z-index: 1; top: 0; bottom: 0; left: -35%; width: 22%; background: linear-gradient(90deg, transparent, rgba(255, 248, 216, .34), transparent); animation: card-sweep 7s ease-in-out infinite; transform: skewX(-18deg); pointer-events: none; }
 .invitation-card > * { position: relative; z-index: 2; }
-.card-arch { position: absolute; top: 0; left: 50%; width: 130px; height: 70px; border: 1px solid var(--gold); border-bottom: 0; border-radius: 130px 130px 0 0; background: var(--paper); transform: translate(-50%, -48%); }
-.sanskrit { margin: 0 0 2rem; font: 1.5rem var(--serif); }
-.card-flourish { color: var(--gold); font-size: 1.3rem; }
+.card-arch { position: absolute; top: 0; left: 50%; width: 180px; height: 92px; border: 1px solid var(--gold); border-bottom: 0; border-radius: 180px 180px 0 0; background: linear-gradient(#fff9ed, #f1dfc5); box-shadow: 0 -8px 18px rgba(93, 15, 32, .08); transform: translate(-50%, -48%); }
+.card-crest { display: flex; align-items: center; justify-content: center; gap: .65rem; margin: -1.8rem auto 1.05rem; color: var(--gold); }
+.card-crest span { display: grid; width: 43px; height: 43px; place-items: center; border: 1px solid var(--gold); border-radius: 50%; background: rgba(255, 250, 235, .72); color: var(--red); font: 1.65rem var(--serif); box-shadow: 0 5px 15px rgba(93, 15, 32, .1); }
+.card-crest i { width: 45px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.card-crest i:last-of-type { background: linear-gradient(90deg, var(--gold), transparent); }
+.card-crest b { color: var(--gold); font-size: .75rem; }
+.sanskrit { margin: 0 0 1rem; color: #825d37; font: 1.35rem var(--serif); }
+.card-badge { display: inline-block; margin: .25rem 0 1.1rem; padding: .38rem 1rem .32rem; border: 1px solid rgba(194, 147, 77, .72); border-radius: 99px; color: var(--red); font: 600 .7rem var(--sans); letter-spacing: .16em; text-transform: uppercase; box-shadow: inset 0 0 0 3px rgba(241, 206, 134, .13); }
 .invitation-card h2 { margin: 1rem 0; color: var(--red); font: 500 clamp(3.6rem, 7vw, 6rem)/.9 var(--serif); }
 .invitation-card h2 span { color: var(--gold); font: 400 .8em var(--script); }
-.card-message { color: #6f5046; font: 1.15rem/1.45 var(--serif); }
+.card-message { max-width: 540px; margin-right: auto; margin-left: auto; color: #6f5046; font: 1.15rem/1.55 var(--serif); }
 .card-message strong { display: block; margin: .4rem; color: var(--red); font-size: 1.5rem; }
 .card-divider { margin: 2rem 0; color: var(--gold); letter-spacing: .8rem; }
 .card-divider i { letter-spacing: 0; }
-.card-quote { color: #6f5046; font: 1.1rem var(--serif); }
+.card-quote { max-width: 500px; margin-right: auto; margin-left: auto; color: #6f5046; font: 1.1rem/1.5 var(--serif); }
 .card-signoff { margin-top: 2rem; color: var(--gold); font: .62rem var(--sans); letter-spacing: .15em; text-transform: uppercase; }
+.invitation-portrait { position: absolute !important; z-index: 3 !important; bottom: -6.2rem; left: 50%; width: 285px; height: 300px; transform: translateX(-50%); pointer-events: none; }
+.invitation-portrait::before { content: ''; position: absolute; right: 18%; bottom: 2.4rem; left: 18%; height: 20px; border-radius: 50%; background: rgba(93, 15, 32, .22); filter: blur(12px); }
+.portrait-halo { position: absolute; top: 8%; left: 50%; width: 240px; aspect-ratio: 1; border: 1px solid rgba(194, 147, 77, .68); border-radius: 50%; background: radial-gradient(circle, rgba(255, 249, 227, .92) 0 42%, rgba(241, 206, 134, .24) 43% 46%, transparent 47%); box-shadow: 0 0 0 9px rgba(241, 206, 134, .08), 0 0 36px rgba(194, 147, 77, .25); transform: translateX(-50%); }
+.portrait-scallop { position: absolute; right: 8%; bottom: 1.4rem; left: 8%; height: 88px; border: 1px solid rgba(194, 147, 77, .68); border-radius: 50% 50% 14px 14px; background: linear-gradient(180deg, rgba(255, 249, 227, .1), rgba(126, 29, 46, .1)); }
+.invitation-portrait img { position: absolute; right: 0; bottom: 1.4rem; left: 0; width: 100%; height: 300px; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 16px 12px rgba(57, 10, 19, .2)); }
+.invitation-portrait p { position: absolute; right: -3rem; bottom: -1rem; left: -3rem; margin: 0; color: #825d37; font: .75rem/1.35 var(--serif); }
 .invite-motif { position: absolute; color: rgba(239, 208, 138, .16); font-size: 25rem; line-height: 1; }
 .motif-left { bottom: -5rem; left: -11rem; }
 .motif-right { top: 11rem; right: -11rem; }
@@ -413,9 +430,10 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold-bright); o
 /* Compact, readable phone layout */
 @media (max-width: 800px) {
   .cursor-glow { display: none; }
-  .site-header { grid-template-columns: auto 1fr auto; gap: .55rem; padding: .72rem 20px; background: linear-gradient(180deg, rgba(33, 6, 15, .96), rgba(33, 6, 15, .72), transparent); }
+  .site-header { grid-template-columns: auto 1fr auto auto; gap: .55rem; padding: .72rem 20px; background: linear-gradient(180deg, rgba(33, 6, 15, .96), rgba(33, 6, 15, .72), transparent); }
   .site-header::after { right: 20px; left: 20px; }
   .menu-toggle, .music-control { width: 32px; height: 32px; }
+  .language-switch { gap: .25rem; font-size: .54rem; white-space: nowrap; }
   .site-menu { left: 20px; min-width: 200px; }
   .site-menu a { font-size: .6rem; }
 
@@ -559,4 +577,69 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold-bright); o
   .cursor-glow { display: none; }
   .scroll-progress span { transition: none; }
   .back-to-top { transition: none; }
+}
+
+/* Marathi typography and control refinements */
+body[data-language="mr"] .eyebrow { letter-spacing: .08em; text-transform: none; }
+body[data-language="mr"] .site-menu a,
+body[data-language="mr"] .line-link,
+body[data-language="mr"] .video-topline,
+body[data-language="mr"] .video-bottomline,
+body[data-language="mr"] .timer span,
+body[data-language="mr"] .footer { letter-spacing: .05em; text-transform: none; }
+body[data-language="mr"] .card-signoff,
+body[data-language="mr"] .closing-family { letter-spacing: .05em; text-transform: none; }
+body[data-language="mr"] .timer-note { letter-spacing: .06em; text-transform: none; }
+
+@media (max-width: 800px) {
+  .invitation-card { margin-top: 4.7rem; padding: 4.7rem 1.35rem 13.2rem; }
+  .invitation-card::after { inset: 10px; }
+  .card-arch { width: 132px; height: 68px; }
+  .card-crest { margin-top: -1.5rem; gap: .4rem; }
+  .card-crest i { width: 27px; }
+  .card-crest span { width: 38px; height: 38px; font-size: 1.4rem; }
+  .sanskrit { font-size: 1.15rem; }
+  .card-badge { font-size: .62rem; letter-spacing: .1em; }
+  .invitation-card h2 { font-size: clamp(3.1rem, 12vw, 4.5rem); }
+  .card-message { font-size: 1.05rem; line-height: 1.55; }
+  .invitation-portrait { bottom: -5.6rem; width: 225px; height: 245px; }
+  .portrait-halo { width: 190px; }
+  .invitation-portrait img { height: 245px; }
+  .invitation-portrait p { right: -2rem; bottom: -.7rem; left: -2rem; font-size: .7rem; }
+}
+
+/* Corner portrait treatment: the couple sits over the invitation's lower-right edge. */
+.invitation-portrait { right: -1.25rem; bottom: -5.25rem; left: auto; width: 250px; transform: none; }
+.invitation-portrait p { right: -1.25rem; left: auto; width: 220px; text-align: center; }
+
+@media (max-width: 800px) {
+  .invitation-portrait { right: -.45rem; bottom: -4.9rem; width: 205px; height: 225px; }
+  .invitation-portrait .portrait-halo { width: 174px; }
+  .invitation-portrait img { height: 225px; }
+  .invitation-portrait p { right: -.35rem; width: 182px; font-size: .66rem; }
+}
+
+/* Final invitation-card scale pass: make the card and portrait read as the hero moment. */
+.invitation-card { width: min(820px, 88vw); padding-right: 6vw; padding-left: 6vw; }
+.invitation-card h2 { font-size: clamp(4.2rem, 8vw, 7rem); }
+.card-message { max-width: 610px; font-size: 1.34rem; line-height: 1.62; }
+.card-message strong { font-size: 1.8rem; }
+.card-quote { max-width: 600px; font-size: 1.28rem; }
+.card-signoff { font-size: .78rem; }
+.invitation-portrait { right: -2.25rem; bottom: -6.4rem; width: 325px; height: 350px; }
+.portrait-halo { width: 280px; }
+.invitation-portrait img { height: 350px; }
+.invitation-portrait p { right: -1rem; bottom: -1.2rem; width: 270px; font-size: .84rem; }
+
+@media (max-width: 800px) {
+  .invitation-card { width: 100%; padding-right: 1.2rem; padding-left: 1.2rem; }
+  .invitation-card h2 { font-size: clamp(3.65rem, 15vw, 5.2rem); }
+  .card-message { font-size: 1.18rem; line-height: 1.62; }
+  .card-message strong { font-size: 1.62rem; }
+  .card-quote { font-size: 1.12rem; }
+  .card-signoff { font-size: .7rem; }
+  .invitation-portrait { right: -.7rem; bottom: -5.7rem; width: 270px; height: 290px; }
+  .invitation-portrait .portrait-halo { width: 228px; }
+  .invitation-portrait img { height: 290px; }
+  .invitation-portrait p { right: -.2rem; bottom: -.9rem; width: 235px; font-size: .74rem; }
 }
