@@ -4,6 +4,7 @@
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cover = $('#curtainCover');
   const openButton = $('#openInvitation');
+  const weddingAudio = $('#weddingAudio');
   const body = document.body;
   let opening = false;
 
@@ -125,7 +126,10 @@
   addOpeningParticles();
   wrapHeadingWords();
   splitCoverNames();
-  openButton?.addEventListener('click', revealSite, { once: true });
+  openButton?.addEventListener('click', () => {
+    weddingAudio?.play().catch((error) => console.error('Could not start invitation music:', error));
+    revealSite();
+  }, { once: true });
   menuToggle?.addEventListener('click', () => setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true'));
   $$('.site-menu a').forEach((link) => link.addEventListener('click', () => setMenuOpen(false)));
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setMenuOpen(false); });
@@ -280,27 +284,18 @@
   video?.addEventListener('pause', () => { if (playButton) playButton.innerHTML = 'Play film <b>▶</b>'; });
 
   const musicControl = $('#musicControl');
-  const musicPicker = $('#musicPicker');
-  const weddingAudio = $('#weddingAudio');
-  const setMusicLabel = (text, aria, pressed) => {
+  const setMusicMuted = (muted) => {
+    if (!musicControl || !weddingAudio) return;
+    weddingAudio.muted = muted;
+    musicControl.setAttribute('aria-pressed', String(muted));
+    musicControl.setAttribute('aria-label', muted ? 'Unmute wedding music' : 'Mute wedding music');
+    musicControl.setAttribute('title', muted ? 'Unmute wedding music' : 'Mute wedding music');
     const label = $('.music-label', musicControl);
-    if (label) label.textContent = text;
-    if (aria) musicControl?.setAttribute('aria-label', aria);
-    if (pressed !== undefined) musicControl?.setAttribute('aria-pressed', String(pressed));
+    if (label) label.textContent = muted ? 'Unmute' : 'Mute';
   };
   musicControl?.addEventListener('click', () => {
-    if (!weddingAudio?.src) { musicPicker?.click(); return; }
-    if (weddingAudio.paused) weddingAudio.play().catch(() => {});
-    else weddingAudio.pause();
+    if (weddingAudio) setMusicMuted(!weddingAudio.muted);
   });
-  musicPicker?.addEventListener('change', () => {
-    const file = musicPicker.files?.[0];
-    if (!file || !weddingAudio) return;
-    weddingAudio.src = URL.createObjectURL(file);
-    weddingAudio.play().catch(() => {});
-  });
-  weddingAudio?.addEventListener('play', () => setMusicLabel('Pause music', 'Pause wedding music', true));
-  weddingAudio?.addEventListener('pause', () => setMusicLabel('Play music', 'Play wedding music', false));
 
   window.addEventListener('pointermove', (event) => {
     const glow = $('.cursor-glow');
